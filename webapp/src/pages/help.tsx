@@ -20,17 +20,28 @@ export default function Help() {
         <h2 className="text-lg font-semibold text-zinc-100 mb-2">Hardware</h2>
         <ul className="text-zinc-300 space-y-2">
           <li>
-            <strong className="text-cyan-300">Hantek 6022BL</strong> — flip H/P for LA mode; sigrok
+            <strong className="text-cyan-300">Hantek 6022BL</strong> - flip H/P for LA mode; sigrok
             fx2lafw (8ch @ 24 MHz)
           </li>
           <li>
-            <strong className="text-cyan-300">DSLogic</strong> — dedicated LA; sigrok dslogic driver
+            <strong className="text-cyan-300">DSLogic</strong> - dedicated LA; sigrok dslogic driver
           </li>
           <li>
-            <strong className="text-cyan-300">Pair with oscilloscope-mcp</strong> — analog rails +
+            <strong className="text-cyan-300">Pair with oscilloscope-mcp</strong> - analog rails +
             digital buses
           </li>
         </ul>
+      </section>
+
+      <section className="rounded-xl border border-zinc-800 bg-zinc-900 p-6 text-sm">
+        <h2 className="text-lg font-semibold text-zinc-100 mb-2">Bench family</h2>
+        <p className="text-zinc-300">
+          One bench, nine servers. bench-orchestrator-mcp conducts (mcu_bringup drives its six wired peers,
+          this analyzer is its <span className="font-mono text-xs">la</span> peer); the rest are instruments:
+          jtag-swd-mcp (halt/inspect/flash), oscilloscope-mcp (signal integrity), multimeter-mcp (rails),
+          power-supply-mcp (target power), function-generator-mcp (stimulus), bench-camera-mcp (vision),
+          spectrum-analyzer-mcp (EMI). All under D:/Dev/repos and sandraschi on GitHub.
+        </p>
       </section>
     </div>
   );
