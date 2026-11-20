@@ -19,7 +19,14 @@ _mcp_asgi = mcp.http_app(path="/")
 app = FastAPI(title="LogicAnalyzerMCP", version=__version__)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=[
+        "http://127.0.0.1:10989",
+        "http://localhost:10989",
+        "tauri://localhost",
+        "http://tauri.localhost",
+        "https://tauri.localhost",
+    ],
+    allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
